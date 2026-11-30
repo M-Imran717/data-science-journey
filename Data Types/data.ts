@@ -6,6 +6,4 @@ time:number;
 }
 
 
-
-
-{'velocity':vf , 'displacement':d ,'acceleration':data.a, 'time':sec}
+export default datatype;
