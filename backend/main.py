@@ -6,9 +6,9 @@ app = FastAPI()
 
 app.add_middleware(
   CORSMiddleware,
-  allow_origins = ["*"],
-  allow_methods = ["*"],
-  allow_headers = ["*"]
+  allow_origins = ["*"], #which addresses are allowed to visit or communicate with backend
+  allow_methods = ["*"], #which methods like GET,POST etc 
+  allow_headers = ["*"]  #which headers(header is like envelop) to allow 
 )
 
 class InputData(BaseModel):

@@ -1,9 +1,11 @@
+"use client";
+
 import Table from "@/components/Table";
 import Graph from "@/components/Graph";
 import UserInput from "@/components/UserInput";
 import datatype from "@/Data Types/data";
-
-const data:datatype[] = [
+import { useState } from "react";
+const initialData:datatype[] = [
   { velocity: 5,  displacement: 0,  acceleration: 2, time: 0 },
   { velocity: 7,  displacement: 6,  acceleration: 2, time: 1 },
   { velocity: 9,  displacement: 14, acceleration: 2, time: 2 },
@@ -12,6 +14,10 @@ const data:datatype[] = [
 ];
 
 export default function Home() {
+
+  const [data,setdata] = useState(initialData);
+
+  
   return (
    <div className="min-h-screen flex justify-center items-center p-3 md:p-5">
   <div className="bg-yellow-200 p-3 md:p-5 flex flex-col gap-4 w-full max-w-6xl">
@@ -21,10 +27,10 @@ export default function Home() {
     </div>
     <div className="flex flex-col md:flex-row justify-center items-start gap-4 m-2">
       <div className="border-2 m-2 w-full md:w-1/3">
-        <UserInput />
+        <UserInput onNewData = {setdata} />
       </div>
       <div className="flex flex-col m-2 w-full md:w-2/3 gap-2">
-        <div className="bg-white border-2 p-2 w-full md:h-[200px] sm:h-[70px]">
+        <div className="bg-white border-2 p-2 w-full md:h-[200px] sm:h-[70px] overflow-y-auto">
           <Table data={data} />
         </div>
         <div className="bg-white border-2 p-2  w-full md:h-[200px] sm:h-[70px]">
